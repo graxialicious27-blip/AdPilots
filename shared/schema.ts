@@ -20,11 +20,13 @@ export const campaigns = pgTable("campaigns", {
   dailyBudget: decimal("daily_budget", { precision: 10, scale: 2 }).notNull(),
   totalBudget: decimal("total_budget", { precision: 10, scale: 2 }),
   spent: decimal("spent", { precision: 10, scale: 2 }).default("0"),
+  bid: decimal("bid", { precision: 10, scale: 2 }), // CPC bid amount
   duration: integer("duration").notNull(), // days
   stripePaymentIntentId: text("stripe_payment_intent_id"),
   targetAudience: jsonb("target_audience").notNull(),
   adCreative: jsonb("ad_creative"),
   metrics: jsonb("metrics").default({}),
+  bidStrategyId: text("bid_strategy_id"), // Reference to bid strategy
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

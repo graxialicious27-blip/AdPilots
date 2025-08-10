@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Calendar, Target, DollarSign, TrendingUp, Users } from "lucide-react";
 import type { Campaign } from "@shared/schema";
 import CampaignPayment from "@/components/payment/campaign-payment";
+import CampaignOptimizationTab from "@/components/optimization/CampaignOptimizationTab";
 
 export default function CampaignDetail() {
   const { id } = useParams();
@@ -256,6 +257,13 @@ export default function CampaignDetail() {
           )}
         </div>
       </div>
+
+      {/* Optimization Section - Only show for paid campaigns */}
+      {campaign.paymentStatus === 'paid' && (
+        <div className="mt-6">
+          <CampaignOptimizationTab campaign={campaign} />
+        </div>
+      )}
     </div>
   );
 }
